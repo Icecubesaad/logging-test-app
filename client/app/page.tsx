@@ -65,18 +65,20 @@ export default function Home() {
     setLoading(buttonId);
     
     try {
+      const apiUrl = process.env.NEXT_PUBLIC_API_URL;
+      
       console.log('📤 SENDING REQUEST');
-      console.log('   URL:', `http://localhost:3001/api/${buttonId}`);
+      console.log('   URL:', `${apiUrl}/api/${buttonId}`);
       console.log('   Method: POST');
       console.log('   Headers:', { 'Content-Type': 'application/json' });
       console.log('   Body:', { buttonName, clientTimestamp: new Date().toISOString() });
       
-      addLog('request', `📤 Sending POST request to http://localhost:3001/api/${buttonId}`);
+      addLog('request', `📤 Sending POST request to ${apiUrl}/api/${buttonId}`);
       addLog('info', `   Request headers: Content-Type: application/json`);
       
       const startTime = performance.now();
       
-      const response = await fetch(`http://localhost:3001/api/${buttonId}`, {
+      const response = await fetch(`${apiUrl}/api/${buttonId}`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -238,7 +240,7 @@ export default function Home() {
       </div>
 
       <footer className={styles.footer}>
-        <p>Server running on: <code>http://localhost:3001</code></p>
+        <p>Server running on: <code>{process.env.NEXT_PUBLIC_API_URL}</code></p>
         <p>Check server terminal for backend logs</p>
       </footer>
     </div>
